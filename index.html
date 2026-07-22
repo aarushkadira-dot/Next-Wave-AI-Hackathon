@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future Scholars AI Hackathon — Feb 2027, Duke University + Online</title>
+<meta name="description" content="North Carolina's largest AI hackathon. February 26–28, 2027 at Duke University and online. $10,000 prize pool, free for students. Presented by the Future Scholars Association.">
+<meta property="og:title" content="Future Scholars AI Hackathon — Feb 2027">
+<meta property="og:description" content="North Carolina's largest AI hackathon. $10,000 prize pool. Duke University + online. Presented by the Future Scholars Association.">
+<meta property="og:type" content="website">
+
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0A0F1C; --panel:#111A2B; --panel-2:#0E1626;
+    --text:#EAEEF6; --muted:#93A0B4;
+    --line:rgba(255,255,255,.11); --grid:rgba(255,255,255,.045);
+    --accent:#ECA845; --accent-fill:#ECA845; --on-accent:#1A1206;
+    --maxw:1160px;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);display:inline-block}
+  h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.02em;font-weight:800;line-height:1.02}
+
+  /* ---- top nav ---- */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent);
+    border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;gap:24px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.01em}
+  .monogram{width:30px;height:30px;display:grid;place-items:center;flex:none;
+    background:var(--accent-fill);color:var(--on-accent);font-family:var(--mono);
+    font-weight:700;font-size:13px;border-radius:3px}
+  .brand small{display:block;font-family:var(--mono);font-weight:500;font-size:10px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+  .nav-links{margin-left:auto;display:flex;gap:26px;align-items:center}
+  .nav-links a{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--muted);
+    text-decoration:none;transition:color .15s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a.cta{color:var(--on-accent);background:var(--accent-fill);
+    padding:8px 15px;border-radius:4px;font-weight:600}
+  .nav-links a.cta:hover{color:var(--on-accent);filter:brightness(1.06)}
+  .icon-btn{background:none;border:1px solid var(--line);color:var(--muted);width:34px;height:34px;
+    border-radius:4px;cursor:pointer;display:grid;place-items:center;font-size:15px}
+  .icon-btn:hover{color:var(--text);border-color:var(--muted)}
+  .nav-toggle{display:none}
+  @media (max-width:820px){
+    .nav-links{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;
+      gap:0;background:var(--panel);border-bottom:1px solid var(--line);margin:0;padding:8px 0;
+      transform:translateY(-130%);transition:transform .25s;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+    .nav-links.open{transform:none}
+    .nav-links a{padding:13px 24px;border-bottom:1px solid var(--line)}
+    .nav-links a.cta{margin:8px 24px;text-align:center;border-radius:4px}
+    .nav-toggle{display:grid}
+  }
+
+  /* ---- hero ---- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .grid-bg{position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:44px 44px;mask-image:radial-gradient(120% 90% at 78% 0%,#000 30%,transparent 78%)}
+  .hero .glow{position:absolute;top:-30%;right:-10%;width:60%;height:120%;pointer-events:none;
+    background:radial-gradient(closest-side,color-mix(in srgb,var(--accent-fill) 26%,transparent),transparent);
+    filter:blur(20px);opacity:.5}
+  .hero-inner{position:relative;padding:74px 0 64px;max-width:920px}
+  .hero h1{font-size:clamp(44px,8.2vw,104px);margin:16px 0 0}
+  .hero h1 .amber{color:var(--accent)}
+  .hero .lede{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:56ch;margin:22px 0 0}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:34px}
+  .btn{font-family:var(--sans);font-weight:700;font-size:15px;text-decoration:none;
+    padding:13px 22px;border-radius:5px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+    border:1px solid transparent;transition:transform .12s,filter .12s,border-color .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent-fill);color:var(--on-accent)}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .hero-note{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+  /* spec sheet */
+  .spec{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+  .spec div{padding:16px 18px;border-right:1px solid var(--line)}
+  .spec div:last-child{border-right:0}
+  .spec dt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .spec dd{margin:6px 0 0;font-weight:700;font-size:17px;letter-spacing:-.01em}
+  @media (max-width:720px){.spec{grid-template-columns:1fr 1fr}
+    .spec div:nth-child(2){border-right:0}
+    .spec div:nth-child(1),.spec div:nth-child(2){border-bottom:1px solid var(--line)}}
+
+  /* countdown */
+  .count{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap;align-items:flex-end}
+  .count .unit{background:var(--panel);border:1px solid var(--line);border-radius:5px;
+    padding:12px 16px;min-width:78px;text-align:center}
+  .count .num{font-family:var(--mono);font-weight:700;font-size:30px;letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;line-height:1}
+  .count .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin-top:7px}
+  .count .cap{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;padding-bottom:6px}
+
+  /* status pill */
+  .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--text);border:1px solid var(--line);
+    border-radius:100px;padding:6px 13px;margin-bottom:6px}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-fill);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent-fill) 55%,transparent)}
+    70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  @media (prefers-reduced-motion:reduce){.status .dot{animation:none}}
+
+  /* timeline */
+  .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:8px}
+  .tl-item{position:relative;padding-top:36px}
+  .tl-item::before{content:"";position:absolute;top:11px;left:7px;width:100%;height:2px;background:var(--line);z-index:0}
+  .tl-item:last-child::before{display:none}
+  .tl-item::after{content:"";position:absolute;top:5px;left:0;width:14px;height:14px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--accent);z-index:1;box-sizing:border-box}
+  .tl-item.here::after{background:var(--accent-fill);border-color:var(--accent-fill)}
+  .tl-date{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--accent);font-weight:600}
+  .tl-label{font-size:15px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+  .tl-sub{font-size:13px;color:var(--muted);margin-top:5px;max-width:22ch}
+  .here-tag{display:inline-block;margin-top:11px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--on-accent);background:var(--accent-fill);padding:4px 9px;border-radius:100px}
+  @media (max-width:760px){
+    .tl{grid-template-columns:1fr;gap:0}
+    .tl-item{padding:0 0 28px 30px}
+    .tl-item::before{top:16px;left:6px;width:2px;height:100%}
+    .tl-item::after{top:8px;left:0}
+    .tl-sub{max-width:none}
+  }
+
+  /* ---- generic section ---- */
+  section.block{padding:84px 0;border-bottom:1px solid var(--line)}
+  .sec-head{max-width:62ch;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(28px,4.4vw,44px);margin-top:12px}
+  .sec-head p{color:var(--muted);font-size:17px;margin:16px 0 0}
+
+  /* about / fsa */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr;gap:32px}}
+  .about-grid p{color:var(--muted);font-size:17px;margin:0 0 18px;max-width:60ch}
+  .about-grid p strong{color:var(--text);font-weight:700}
+  .fsa-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px;
+    position:relative;overflow:hidden}
+  .fsa-card .badge{width:52px;height:52px;border-radius:6px;background:var(--accent-fill);
+    color:var(--on-accent);display:grid;place-items:center;font-family:var(--mono);font-weight:700;
+    font-size:19px;margin-bottom:18px}
+  .fsa-card h3{font-size:21px}
+  .fsa-card p{color:var(--muted);font-size:15px;margin:12px 0 0}
+  .fsa-card .role{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin-top:20px;border-top:1px solid var(--line);padding-top:16px;display:block}
+
+  /* divisions / cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:28px;
+    display:flex;flex-direction:column;transition:border-color .18s,transform .18s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .card h3{font-size:24px;margin:12px 0 0}
+  .card .desc{color:var(--muted);font-size:15px;margin:14px 0 0}
+  .card ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+  .card li{font-size:14px;padding-left:20px;position:relative;color:var(--text)}
+  .card li::before{content:"›";position:absolute;left:2px;color:var(--accent);font-weight:700}
+
+  /* prizes */
+  .prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:760px){.prizes{grid-template-columns:1fr}}
+  .prize{border:1px solid var(--line);border-radius:8px;padding:26px;background:var(--panel);position:relative}
+  .prize.first{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-fill) 15%,var(--panel)),var(--panel));
+    border-color:var(--accent)}
+  .prize .rank{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .prize .amt{font-family:var(--mono);font-weight:700;font-size:40px;letter-spacing:-.01em;margin:10px 0 0;
+    font-variant-numeric:tabular-nums}
+  .prize.first .amt{color:var(--accent)}
+  .prize .sub{color:var(--muted);font-size:14px;margin-top:8px}
+  .prize-extra{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px}
+  .chip{font-family:var(--mono);font-size:12px;letter-spacing:.03em;border:1px solid var(--line);
+    border-radius:100px;padding:8px 15px;color:var(--muted)}
+  .chip b{color:var(--text);font-weight:600}
+
+  /* schedule */
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:760px){.days{grid-template-columns:1fr}}
+  .day{border-top:2px solid var(--accent);padding-top:18px}
+  .day .d-lbl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .day h3{font-size:20px;margin:6px 0 16px}
+  .day .row{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .day .row .t{font-family:var(--mono);color:var(--muted);flex:none;width:74px;font-variant-numeric:tabular-nums}
+
+  /* judges */
+  .judges{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media (max-width:900px){.judges{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.judges{grid-template-columns:1fr}}
+  .judge{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;text-align:left}
+  .judge .av{width:48px;height:48px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);
+    display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:var(--accent);margin-bottom:16px}
+  .judge h3{font-size:17px}
+  .judge .r{color:var(--muted);font-size:13px;margin-top:6px;font-family:var(--mono)}
+  .judge.tba{border-style:dashed;display:grid;place-items:center;text-align:center;color:var(--muted);
+    font-family:var(--mono);font-size:13px;min-height:150px}
+
+  /* partners */
+  .partners{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:760px){.partners{grid-template-columns:1fr}}
+  .partner{border:1px solid var(--line);border-radius:8px;padding:26px;background:var(--panel)}
+  .partner .role{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .partner h3{font-size:19px;margin:10px 0 0}
+  .partner p{color:var(--muted);font-size:14px;margin:10px 0 0}
+  .disclaim{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:22px;letter-spacing:.02em}
+
+  /* faq */
+  .faq{max-width:760px}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa button{width:100%;background:none;border:0;color:var(--text);text-align:left;cursor:pointer;
+    padding:20px 0;font-size:17px;font-weight:600;font-family:var(--sans);display:flex;
+    justify-content:space-between;gap:20px;align-items:center}
+  .qa .mark{color:var(--accent);font-family:var(--mono);flex:none;transition:transform .2s}
+  .qa[data-open="true"] .mark{transform:rotate(45deg)}
+  .qa .ans{max-height:0;overflow:hidden;transition:max-height .28s ease}
+  .qa .ans p{color:var(--muted);font-size:15px;margin:0 0 20px;max-width:64ch}
+  @media (prefers-reduced-motion:reduce){.qa .ans{transition:none}}
+
+  /* final cta */
+  .final{padding:96px 0;text-align:center;position:relative;overflow:hidden}
+  .final .glow{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(60% 100% at 50% 0%,color-mix(in srgb,var(--accent-fill) 20%,transparent),transparent)}
+  .final-inner{position:relative}
+  .final h2{font-size:clamp(30px,5.5vw,56px)}
+  .final p{color:var(--muted);font-size:18px;margin:18px auto 32px;max-width:52ch}
+  .wl-form{max-width:540px;margin:0 auto;text-align:left;display:grid;gap:14px}
+  .wl-row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  @media (max-width:540px){.wl-row{grid-template-columns:1fr}}
+  .wl-field{display:flex;flex-direction:column;gap:7px}
+  .wl-field label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .wl-field input,.wl-field select{background:var(--panel);border:1px solid var(--line);border-radius:5px;
+    padding:12px 13px;color:var(--text);font-family:var(--sans);font-size:15px;width:100%;appearance:none}
+  .wl-field input:focus,.wl-field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .wl-form button{width:100%;justify-content:center;margin-top:4px}
+  .wl-note{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center;margin:2px 0 0}
+  .wl-ok{display:none;background:var(--panel);border:1px solid var(--accent);border-radius:8px;
+    padding:26px;text-align:center;max-width:540px;margin:0 auto}
+  .wl-ok h3{font-size:20px}.wl-ok p{font-size:15px;margin:10px 0 0}
+
+  footer{border-top:1px solid var(--line);padding:44px 0 60px}
+  .foot-top{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+  .foot-brand{max-width:40ch}
+  .foot-brand p{color:var(--muted);font-size:13px;margin:14px 0 0;font-family:var(--mono);line-height:1.7}
+  .foot-links{display:flex;gap:44px;flex-wrap:wrap}
+  .foot-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 14px}
+  .foot-col a{display:block;text-decoration:none;color:var(--text);font-size:14px;margin-bottom:10px;opacity:.85}
+  .foot-col a:hover{opacity:1;color:var(--accent)}
+  .foot-legal{margin-top:38px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.02em}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <span class="monogram">FSA</span>
+      <span>Future Scholars<small>AI Hackathon · 2027</small></span>
+    </a>
+    <nav class="nav-links" id="menu">
+      <a href="#about">About</a>
+      <a href="#dates">Timeline</a>
+      <a href="#divisions">Divisions</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#judges">Judges</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://form.typeform.com/to/Josy2KHu" target="_blank" rel="noopener" class="cta">Pre-register</a>
+    </nav>
+    <button class="icon-btn nav-toggle" id="navToggle" aria-label="Menu">≡</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="glow"></div>
+    <div class="wrap hero-inner">
+      <span class="status reveal"><span class="dot"></span> Pre-registration open</span><br>
+      <span class="eyebrow reveal">Future Scholars Association presents</span>
+      <h1 class="reveal">Build the future<br>in <span class="amber">one weekend.</span></h1>
+      <p class="lede reveal">North Carolina's largest AI hackathon. Three days at Duke University and online worldwide, a $10,000 prize pool, and a room full of the people building what's next. Free for every student.</p>
+      <div class="hero-cta reveal">
+        <a href="https://form.typeform.com/to/Josy2KHu" target="_blank" rel="noopener" class="btn btn-primary">Pre-register →</a>
+        <a href="#about" class="btn btn-ghost">What is this?</a>
+        <span class="hero-note">Registration opens November 2, 2026</span>
+      </div>
+
+      <dl class="spec reveal">
+        <div><dt>Date</dt><dd>Feb 26–28, 2027</dd></div>
+        <div><dt>Venue</dt><dd>Duke University + Online</dd></div>
+        <div><dt>Prize pool</dt><dd>$10,000</dd></div>
+        <div><dt>Entry</dt><dd>Free · Teams of 1–4</dd></div>
+      </dl>
+
+      <div class="count reveal" id="countdown" aria-label="Countdown to kickoff">
+        <div class="unit"><div class="num" id="cd-d">--</div><div class="lbl">Days</div></div>
+        <div class="unit"><div class="num" id="cd-h">--</div><div class="lbl">Hours</div></div>
+        <div class="unit"><div class="num" id="cd-m">--</div><div class="lbl">Minutes</div></div>
+        <div class="unit"><div class="num" id="cd-s">--</div><div class="lbl">Seconds</div></div>
+        <div class="cap">// until registration opens</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / FSA -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="eyebrow">What this is</span>
+          <h2 style="font-size:clamp(28px,4.4vw,44px);margin-top:12px">A weekend-long invention competition for student builders.</h2>
+          <p style="margin-top:22px">A hackathon is simple: teams of one to four get about 44 hours to take an idea from an empty repository to a working product, then demo it to a panel of judges. No experience required — workshops run all weekend, and most people who come have never done one before.</p>
+          <p>What North Carolina hasn't had is a <strong>large event built entirely around AI</strong> — the thing every one of these students will end up working with, wherever they land. That's the gap this fills.</p>
+          <p>It runs in person at Duke and fully online, so a builder in Durham and a builder twelve time zones away compete for the same prizes on the same terms.</p>
+        </div>
+        <div class="fsa-card reveal">
+          <div class="badge">FSA</div>
+          <h3>Presented by the Future Scholars Association</h3>
+          <p>Future Scholars Association is a North Carolina nonprofit that puts real, high-ceiling opportunities in front of students. This event is free to enter, open online to students anywhere, and includes a dedicated high school division — because we don't think you should have to wait for college to build something real.</p>
+          <p>FSA holds the budget, the prize money, and the whole competition. Every dollar a sponsor gives runs through our nonprofit and goes straight into the event.</p>
+          <span class="role">Organizer · 501(c)(3) nonprofit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="block" id="dates">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The road to February</span>
+        <h2>How it unfolds.</h2>
+        <p>Pre-registration is open now. Here's everything between today and demo day.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl-item here">
+          <div class="tl-date">Now</div>
+          <div class="tl-label">Pre-registration open</div>
+          <div class="tl-sub">Add your name so you're first in line.</div>
+          <span class="here-tag">You are here</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Nov 2, 2026</div>
+          <div class="tl-label">Applications open</div>
+          <div class="tl-sub">Full registration goes live.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Dec 2026</div>
+          <div class="tl-label">Theme &amp; judges revealed</div>
+          <div class="tl-sub">Find out what you'll build toward.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Feb 20, 2027</div>
+          <div class="tl-label">Registration closes</div>
+          <div class="tl-sub">Last call to lock your spot.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Feb 26–28, 2027</div>
+          <div class="tl-label">Hackathon weekend</div>
+          <div class="tl-sub">Three days. Build, pitch, win.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVISIONS -->
+  <section class="block" id="divisions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Who can enter</span>
+        <h2>Two divisions. One weekend.</h2>
+        <p>Come with a team or show up solo and find one on Friday. Every team keeps full ownership of whatever they build.</p>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <span class="tag">College division</span>
+          <h3>The main event</h3>
+          <p class="desc">Open to any enrolled college or university student, anywhere in the world.</p>
+          <ul>
+            <li>In person at Duke or fully online</li>
+            <li>Competes for the full $10,000 pool</li>
+            <li>Plus sponsor challenge prizes</li>
+            <li>Teams of 1–4, solo founders welcome</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <span class="tag">High school division</span>
+          <h3>Start before college</h3>
+          <p class="desc">Built for North Carolina high schoolers, grades 9–12, with a dedicated prize of its own.</p>
+          <ul>
+            <li>Online, plus an optional supervised Saturday on campus</li>
+            <li>Separate $1,500 award</li>
+            <li>Parental consent required</li>
+            <li>No experience needed — mentors all weekend</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIZES -->
+  <section class="block" id="prizes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">What's on the line</span>
+        <h2>$10,000, plus a lot more.</h2>
+        <p>Real cash to the top three teams, a division of its own for high schoolers, and API and cloud credits for every single participant.</p>
+      </div>
+      <div class="prizes">
+        <div class="prize first reveal"><div class="rank">1st place</div><div class="amt">$5,000</div><div class="sub">Split across the team</div></div>
+        <div class="prize reveal"><div class="rank">2nd place</div><div class="amt">$3,000</div><div class="sub">Split across the team</div></div>
+        <div class="prize reveal"><div class="rank">3rd place</div><div class="amt">$2,000</div><div class="sub">Split across the team</div></div>
+      </div>
+      <div class="prize-extra reveal">
+        <span class="chip"><b>$1,500</b> · High school division</span>
+        <span class="chip"><b>Sponsor challenges</b> · cash + interviews</span>
+        <span class="chip"><b>Credits</b> · for every participant</span>
+        <span class="chip"><b>You keep</b> · all rights to what you build</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="block" id="schedule">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The run of show</span>
+        <h2>Three days, start to finish.</h2>
+        <p>All times Eastern. Ceremonies and workshops are livestreamed and recorded, so every time zone can follow along.</p>
+      </div>
+      <div class="days">
+        <div class="day reveal">
+          <div class="d-lbl">Fri · Feb 26</div>
+          <h3>Kickoff</h3>
+          <div class="row"><span class="t">4:00 pm</span><span>Check-in &amp; sponsor booths</span></div>
+          <div class="row"><span class="t">6:00 pm</span><span>Opening ceremony &amp; keynote</span></div>
+          <div class="row"><span class="t">6:45 pm</span><span>Dinner &amp; team formation</span></div>
+          <div class="row"><span class="t">7:30 pm</span><span>Hacking begins</span></div>
+        </div>
+        <div class="day reveal">
+          <div class="d-lbl">Sat · Feb 27</div>
+          <h3>Build day</h3>
+          <div class="row"><span class="t">10:00 am</span><span>Workshops &amp; tech talks</span></div>
+          <div class="row"><span class="t">12:00 pm</span><span>Lunch &amp; sponsor crawl</span></div>
+          <div class="row"><span class="t">3:00 pm</span><span>Mentor hours</span></div>
+          <div class="row"><span class="t">8:00 pm</span><span>Games night</span></div>
+        </div>
+        <div class="day reveal">
+          <div class="d-lbl">Sun · Feb 28</div>
+          <h3>Demos &amp; awards</h3>
+          <div class="row"><span class="t">12:00 pm</span><span>Submissions due</span></div>
+          <div class="row"><span class="t">1:00 pm</span><span>Expo judging</span></div>
+          <div class="row"><span class="t">3:45 pm</span><span>Finalist pitches</span></div>
+          <div class="row"><span class="t">5:00 pm</span><span>Closing &amp; winners</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUDGES -->
+  <section class="block" id="judges">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Who you'll pitch to</span>
+        <h2>Judged by founders and AI leaders.</h2>
+        <p>Senior engineers, founders, and investors from across the industry. More announced as they're confirmed.</p>
+      </div>
+      <div class="judges">
+        <div class="judge reveal">
+          <div class="av">TU</div>
+          <h3>Tuna Uskudar</h3>
+          <div class="r">Founder &amp; CEO, Provenance</div>
+        </div>
+        <div class="judge tba reveal">More announced soon</div>
+        <div class="judge tba reveal">More announced soon</div>
+        <div class="judge tba reveal">More announced soon</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="block" id="partners">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Behind the event</span>
+        <h2>Built by a team that shows up.</h2>
+      </div>
+      <div class="partners">
+        <div class="partner reveal">
+          <span class="role">Organizer</span>
+          <h3>Future Scholars Association</h3>
+          <p>The North Carolina nonprofit behind the event — funding, prizes, and the competition itself.</p>
+        </div>
+        <div class="partner reveal">
+          <span class="role">Campus host</span>
+          <h3>Duke AI Competition Club</h3>
+          <p>The recognized Duke student organization hosting the event on campus.</p>
+        </div>
+      </div>
+      <p class="disclaim">// Hosted at Duke University with the Duke AI Competition Club. Independently organized by the Future Scholars Association. Not a Duke University program.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Questions</span>
+        <h2>Good things to know.</h2>
+      </div>
+      <div class="faq reveal">
+        <div class="qa"><button>Do I need AI experience? <span class="mark">+</span></button><div class="ans"><p>No. Workshops start from zero, teams mix skill levels, and mentors are around all weekend. For a lot of people this is their first hackathon.</p></div></div>
+        <div class="qa"><button>Is this a Duke University event? <span class="mark">+</span></button><div class="ans"><p>It's hosted at Duke with the Duke AI Competition Club, and organized and funded independently by the Future Scholars Association, a North Carolina nonprofit.</p></div></div>
+        <div class="qa"><button>How does the online track work? <span class="mark">+</span></button><div class="ans"><p>Every team — in person or online — submits the same thing (a repo, a two-minute video, a short summary) and is scored on the same rubric by the same judges. Online finalists pitch live by video at the closing ceremony.</p></div></div>
+        <div class="qa"><button>Who owns what I build? <span class="mark">+</span></button><div class="ans"><p>You do. Full stop. Sponsors and partners get visibility and introductions, never your intellectual property.</p></div></div>
+        <div class="qa"><button>What does it cost? <span class="mark">+</span></button><div class="ans"><p>Nothing. Admission, meals, and swag are free for every participant.</p></div></div>
+        <div class="qa"><button>Can I compete solo? <span class="mark">+</span></button><div class="ans"><p>Yes. Come alone and form a team on Friday, or enter solo and build your own thing. Teams can be anywhere from one to four people.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="register">
+    <div class="glow"></div>
+    <div class="wrap final-inner reveal">
+      <span class="eyebrow">February 26–28, 2027</span>
+      <h2>Come build something real.</h2>
+      <p>Pre-registration is open now. Full applications go live <strong style="color:var(--text)">November 2, 2026</strong> — pre-register and we'll email you the moment they do.</p>
+      <a href="https://form.typeform.com/to/Josy2KHu" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:16px;padding:15px 30px">Pre-register →</a>
+      <p class="wl-note" style="margin-top:18px">// takes 30 seconds · we'll only email you about this event</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" style="text-decoration:none">
+          <span class="monogram">FSA</span>
+          <span>Future Scholars<small>AI Hackathon · 2027</small></span>
+        </a>
+        <p>Presented by the Future Scholars Association, a North Carolina nonprofit. Hosted at Duke University with the Duke AI Competition Club.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Event</h4>
+          <a href="#about">About</a>
+          <a href="#divisions">Divisions</a>
+          <a href="#prizes">Prizes</a>
+          <a href="#schedule">Schedule</a>
+        </div>
+        <div class="foot-col">
+          <h4>Get involved</h4>
+          <a href="https://form.typeform.com/to/Josy2KHu" target="_blank" rel="noopener">Pre-register</a>
+          <a href="#judges">Judge</a>
+          <a href="mailto:aarush.kadira@gmail.com">Sponsor</a>
+          <a href="mailto:aarush.kadira@gmail.com">Volunteer</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <a href="mailto:aarush.kadira@gmail.com">Email us</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-legal">© 2027 Future Scholars Association · aarush.kadira@gmail.com</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // mobile nav
+  var nav=document.getElementById('navToggle'), menu=document.getElementById('menu');
+  nav.addEventListener('click',function(){menu.classList.toggle('open');});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');});});
+  // faq
+  document.querySelectorAll('.qa').forEach(function(qa){
+    var btn=qa.querySelector('button'), ans=qa.querySelector('.ans');
+    btn.addEventListener('click',function(){
+      var open=qa.getAttribute('data-open')==='true';
+      qa.setAttribute('data-open',open?'false':'true');
+      ans.style.maxHeight=open?'0':ans.scrollHeight+'px';
+    });
+  });
+  // countdown — to registration opening
+  var target=new Date('2026-11-02T09:00:00-05:00').getTime();
+  var d=document.getElementById('cd-d'),h=document.getElementById('cd-h'),
+      m=document.getElementById('cd-m'),s=document.getElementById('cd-s');
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<0)diff=0;
+    var dd=Math.floor(diff/86400000);
+    var hh=Math.floor(diff%86400000/3600000);
+    var mm=Math.floor(diff%3600000/60000);
+    var ss=Math.floor(diff%60000/1000);
+    d.textContent=dd; h.textContent=pad(hh); m.textContent=pad(mm); s.textContent=pad(ss);
+  }
+  tick(); setInterval(tick,1000);
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+</script>
+
+</body>
+</html>
